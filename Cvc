@@ -1,0 +1,66 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { Calendar } from 'lucide-react';
+
+// Single-file React component landing page for a comedy showcase
+// Tailwind CSS utility classes are used throughout. This component is production-ready
+// as a single-page landing. Replace placeholder data and image URLs as needed.
+
+export default function ComedyLanding() {
+  const [ticketsOpen, setTicketsOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [form, setForm] = useState({ name: '', email: '', qty: 1, message: '' });
+
+  const events = [
+    {
+      id: 1,
+      date: 'December 21, 2025',
+      title: 'Cookeville Comedy Open Mic',
+      location: 'Mean Mel\'s, Cookeville, TN',
+      price: 8,
+    },
+    {
+      id: 2,
+      date: 'January 18, 2026',
+      title: 'Showcase: New Voices',
+      location: 'The Loft Stage',
+      price: 12,
+    },
+  ];
+
+  function openTickets(event) {
+    setSelectedEvent(event);
+    setTicketsOpen(true);
+  }
+
+  function handlePurchase(e) {
+    e.preventDefault();
+    // NOTE: This is a front-end stub. Wire to your backend or payment provider.
+    alert(`Thanks ${form.name}! Requested ${form.qty} ticket(s) for ${selectedEvent?.title}. We\'ll email ${form.email} with next steps.`);
+    setTicketsOpen(false);
+    setForm({ name: '', email: '', qty: 1, message: '' });
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-stone-900 to-slate-900 text-slate-100">
+      <header className="max-w-6xl mx-auto p-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-black font-bold">GC</div>
+          <div>
+            <h1 className="text-xl font-extrabold">Cookeville Comedy</h1>
+            <p className="text-xs text-slate-300">Standup, open-mics & showcases — local talent, loud laughs.</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-4 items-center">
+          <a className="text-sm hover:underline" href="#events">Events</a>
+          <a className="text-sm hover:underline" href="#about">About</a>
+          <a className="text-sm hover:underline" href="#contact">Contact</a>
+          <Button onClick={() => openTickets(events[0])}>Buy Tickets</Button>
+        </nav>
+        <div className="md:hidden">
+          <Button onClick={() => openTickets(events[0])}>Tickets</Button>
